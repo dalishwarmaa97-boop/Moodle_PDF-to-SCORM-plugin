@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE_HTML}}</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="viewer-page">
+<div class="viewer-app">
+  <div class="viewer-top">
+    <div class="viewer-ml">ModernLMS</div>
+    <div class="viewer-title" id="courseTitle"></div>
+    <div class="viewer-metric viewer-hide-sm">Time <span id="time">00:00</span></div>
+    <div class="viewer-metric">Progress <span id="progress">0%</span></div>
+  </div>
+
+  <div class="viewer-bar"><div id="progressbar"></div></div>
+
+  <div class="viewer-body">
+    <div class="viewer-stage" id="viewer">
+      <iframe id="pdf" title="PDF course"></iframe>
+      <div class="viewer-scroll-track" id="scrollTrack" aria-label="Page scroller">
+        <div class="viewer-scroll-thumb" id="scrollThumb"></div>
+      </div>
+      <div class="viewer-scroll-note">Scroll to change page</div>
+    </div>
+
+    <aside class="viewer-side">
+      <h3>Course navigation</h3>
+      <div class="viewer-pagebox">
+        <button class="viewer-btn" id="prev">Previous</button>
+        <strong><span id="page">1</span> / <span id="total"></span></strong>
+        <button class="viewer-btn viewer-primary" id="next">Next</button>
+      </div>
+      <div class="viewer-pages" id="pages"></div>
+      <div class="viewer-status" id="status">Connecting to LMS…</div>
+      <div class="viewer-status">Completion requires: <strong id="rule"></strong></div>
+      <div class="viewer-foot">ModernLMS SCORM Viewer</div>
+    </aside>
+  </div>
+</div>
+
+<script>window.MLMS_CONFIG = {{CONFIG_JSON}};</script>
+<script src="script.js"></script>
+</body>
+</html>
